@@ -1,6 +1,6 @@
 import { Reveal } from "@/components/site/Reveal";
 import fay from "@/assets/fay.webp";
-import { openingstijden, telefoon } from "@/data/openingstijden";
+import { feestdagen, feestdagenActief, openingstijden, telefoon } from "@/data/openingstijden";
 
 /* Contactblok: adres, openingstijden, telefoon en de foto van Fay. Staat
    op de homepage en op de contactpagina. */
@@ -21,7 +21,13 @@ export function ContactBlok({ kop = "h2" }: { kop?: "h1" | "h2" }) {
             <Kop className="mt-3 font-script font-normal tracking-normal text-[1.9rem] leading-[1.5] sm:text-[2.6rem]">
               Molenstraat 35, Monster.
             </Kop>
-            <ul className="mt-8 text-sm">
+            {feestdagenActief() && (
+              <div className="mt-8 rounded-[18px] border border-[color:var(--cream)]/30 bg-[color:var(--cream)]/10 px-5 py-4">
+                <p className="font-script text-[1.2rem] leading-[1.5]">{feestdagen.kop}</p>
+                <p className="mt-1 text-sm leading-relaxed">{feestdagen.tekst}</p>
+              </div>
+            )}
+            <ul className={`${feestdagenActief() ? "mt-5" : "mt-8"} text-sm`}>
               {openingstijden.map(([days, hours]) => (
                 <li
                   key={days}
