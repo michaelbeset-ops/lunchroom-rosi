@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { feestdagen, feestdagenActief } from "@/data/openingstijden";
 import { useRef } from "react";
 /* Herofoto uit de aanlevering: roze pioenrozen met "Gezelligheid in
    Monster" in handschrift (aanlevering/Homepage foto 1). */
@@ -78,6 +79,11 @@ function HeroBlok() {
             Bekijk de kaart
           </Link>
         </div>
+        {feestdagenActief() && (
+          <p className="mt-3 rounded-xl bg-[color:var(--cream)]/12 px-3.5 py-2 text-[0.8rem] leading-snug text-[color:var(--cream)] md:mt-4 md:text-sm">
+            <span className="font-semibold">{feestdagen.kop}:</span> {feestdagen.tekst}
+          </p>
+        )}
         <p className="mt-3 border-t border-[color:var(--cream)]/20 pt-2.5 text-[0.8rem] tracking-wide text-[color:var(--cream)] md:mt-4 md:pt-3 md:text-sm">
           Molenstraat 35, Monster &middot; di t/m zo open
         </p>

@@ -11,7 +11,7 @@ import {
 
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
-import { telefoon } from "@/data/openingstijden";
+import { feestdagen, telefoon } from "@/data/openingstijden";
 
 function NotFoundComponent() {
   return (
@@ -143,6 +143,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
               closes: "16:00",
             },
           ],
+          /* Feestdagen: gesloten dagen, zodat Google niet "open" toont */
+          specialOpeningHoursSpecification: feestdagen.geslotenOp.map((datum) => ({
+            "@type": "OpeningHoursSpecification",
+            validFrom: datum,
+            validThrough: datum,
+            opens: "00:00",
+            closes: "00:00",
+          })),
           servesCuisine: ["Lunch", "Koffie", "Gebak"],
           priceRange: "€€",
         }),
